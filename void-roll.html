@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VOID ROLL — Neon Path Runner</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #050510;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      touch-action: none;
+      user-select: none;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #ui {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      color: #e0f7ff;
+      text-shadow: 0 0 12px #00e5ff, 0 0 4px #00e5ff;
+    }
+    #score-board {
+      position: absolute;
+      top: 24px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: clamp(18px, 4vw, 28px);
+      font-weight: 600;
+      letter-spacing: 2px;
+      opacity: 0.95;
+    }
+    #score-board span { color: #00e5ff; }
+    #high-score {
+      font-size: 0.7em;
+      opacity: 0.7;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+    #overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, rgba(5,5,20,0.75) 0%, rgba(0,0,10,0.92) 70%);
+      pointer-events: auto;
+      transition: opacity 0.4s ease;
+    }
+    #overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .title {
+      font-size: clamp(42px, 12vw, 72px);
+      font-weight: 800;
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, #00e5ff, #a855f7, #00e5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 0 20px rgba(0,229,255,0.5));
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: clamp(14px, 3.5vw, 18px);
+      opacity: 0.75;
+      letter-spacing: 3px;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+    .btn {
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 16px 48px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #050510;
+      background: linear-gradient(135deg, #00e5ff, #22d3ee);
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 0 30px rgba(0,229,255,0.5), 0 8px 20px rgba(0,0,0,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover, .btn:active {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(0,229,255,0.7), 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .hint {
+      margin-top: 28px;
+      font-size: 13px;
+      opacity: 0.55;
+      letter-spacing: 1px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    #game-over-score {
+      font-size: clamp(24px, 6vw, 36px);
+      margin: 12px 0 28px;
+      color: #00e5ff;
+    }
+    #combo {
+      position: absolute;
+      top: 80px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #f0abfc;
+      opacity: 0;
+      transition: opacity 0.2s;
+      letter-spacing: 2px;
+    }
+    #combo.show { opacity: 1; }
+    #fps {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      font-size: 11px;
+      opacity: 0.35;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="ui">
+    <div id="score-board">
+      <div>SCORE <span id="score">0</span></div>
+      <div id="high-score">BEST <span id="best">0</span></div>
+    </div>
+    <div id="combo">COMBO x2</div>
+    <div id="fps">60 FPS</div>
+  </div>
+
+  <div id="overlay">
+    <div class="title">VOID ROLL</div>
+    <div class="subtitle">Neon Path Runner</div>
+    <button class="btn" id="start-btn">PLAY</button>
+    <div class="hint">
+      Mouse / Touch to steer · Space / W / ↑ to JUMP<br>
+      A / D or ← → also work<br>
+      Stay on the path. Jump gaps. Speed rises.
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/void-roll.js"></script>
+</body>
+</html>

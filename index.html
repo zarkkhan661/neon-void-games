@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Void Games — Play All</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #050510;
+      color: #f0f9ff;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(0, 180, 255, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(168, 85, 247, 0.10) 0%, transparent 45%),
+        #050510;
+      z-index: -1;
+    }
+
+    header {
+      text-align: center;
+      padding: 48px 20px 32px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 9vw, 58px);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-shadow: 0 0 30px rgba(0, 229, 255, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: clamp(15px, 3.5vw, 18px);
+      color: #a5f3fc;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+    }
+
+    .section-title {
+      max-width: 1100px;
+      margin: 10px auto 18px;
+      padding: 0 24px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #67e8f9;
+      opacity: 0.9;
+    }
+
+    .games {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(15, 25, 45, 0.85);
+      border: 2px solid rgba(0, 229, 255, 0.25);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: #f0f9ff;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #22d3ee;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(0, 229, 255, 0.15);
+    }
+
+    .card h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #22d3ee;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .card .type {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #a5f3fc;
+      opacity: 0.85;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #e0f2fe;
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .card .play {
+      display: inline-block;
+      padding: 11px 26px;
+      background: linear-gradient(135deg, #00e5ff, #22d3ee);
+      color: #04101a;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      align-self: flex-start;
+      transition: transform 0.15s;
+    }
+
+    .card:hover .play {
+      transform: scale(1.06);
+    }
+
+    /* SunnyBite section */
+    .sunny .card {
+      border-color: rgba(255, 107, 53, 0.35);
+    }
+    .sunny .card:hover {
+      border-color: #ff6b35;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(255, 107, 53, 0.18);
+    }
+    .sunny .card h2 {
+      color: #ff9f6b;
+    }
+    .sunny .card .type {
+      color: #ffd166;
+    }
+    .sunny .card .play {
+      background: linear-gradient(135deg, #ff6b35, #ff9f6b);
+      color: #1a120b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 20px 50px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: #e0f2fe;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header>
+    <h1>NEON VOID GAMES</h1>
+    <p class="tagline">All games in one place — click to play</p>
+  </header>
+
+  <!-- Neon series -->
+  <div class="section-title">Neon Series</div>
+  <div class="games">
+    <a class="card" href="void-roll.html">
+      <h2>VOID ROLL</h2>
+      <div class="type">Neon Path Runner</div>
+      <p>Race on a twisting neon path. Jump gaps, collect orbs, build combos. Speed keeps rising.</p>
+      <span class="play">PLAY →</span>
+    </a>
+
+    <a class="card" href="aether-climb.html">
+      <h2>AETHER CLIMB</h2>
+      <div class="type">Vertical Ascension</div>
+      <p>Jump from platform to platform into the sky. Some platforms move. How high can you go?</p>
+      <span class="play">PLAY →</span>
+    </a>
+
+    <a class="card" href="pulse-tunnel.html">
+      <h2>PULSE TUNNEL</h2>
+      <div class="type">Neon Flight</div>
+      <p>Fly through a neon tunnel at high speed. Dodge barriers, collect rings, survive longer.</p>
+      <span class="play">PLAY →</span>
+    </a>
+  </div>
+
+  <!-- SunnyBite series -->
+  <div class="section-title" style="color:#ff9f6b; margin-top: 10px;">SunnyBite Series</div>
+  <div class="games sunny">
+    <a class="card" href="canyon-keeper.html">
+      <h2>CANYON KEEPER</h2>
+      <div class="type">Catch the Fruits</div>
+      <p>Move the colored pouches and catch matching fruits. Wrong color = no points. Simple and fun.</p>
+      <span class="play">PLAY →</span>
+    </a>
+
+    <a class="card" href="sunny-dash.html">
+      <h2>SUNNY DASH</h2>
+      <div class="type">Canyon Runner</div>
+      <p>Race through the canyon. Collect fruits, dodge rocks. Speed increases the further you go.</p>
+      <span class="play">PLAY →</span>
+    </a>
+  </div>
+
+  <footer>
+    <strong>5 games</strong> • Built with Three.js • Open any game and play instantly<br>
+    Best experienced in Chrome, Firefox, Edge or Safari
+  </footer>
+</body>
+</html>

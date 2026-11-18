@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sunny Dash – SunnyBite</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { overflow:hidden; background:#1a120b; font-family:system-ui,sans-serif; touch-action:none; user-select:none; }
+    #ui { position:absolute; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; z-index:10; pointer-events:none; }
+    #score-box, #dist-box { background:rgba(0,0,0,0.5); color:#FFF8E7; padding:8px 14px; border-radius:12px; font-weight:700; font-size:18px; backdrop-filter:blur(4px); }
+    #restart { pointer-events:auto; background:#FF6B35; color:#fff; border:none; padding:10px 16px; border-radius:12px; font-weight:600; font-size:15px; }
+    #hint { position:absolute; bottom:18px; width:100%; text-align:center; color:rgba(255,248,231,0.7); font-size:14px; z-index:10; }
+    #overlay { position:absolute; inset:0; background:rgba(26,18,11,0.8); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:20; color:#FFF8E7; text-align:center; }
+    #overlay h1 { font-size:40px; color:#FFD166; margin-bottom:6px; }
+    #overlay p { font-size:16px; margin-bottom:20px; opacity:0.9; max-width:280px; }
+    #overlay button { background:#FF6B35; color:#fff; border:none; padding:14px 28px; border-radius:14px; font-size:17px; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div>
+      <div id="score-box">Score: 0</div>
+      <div id="dist-box" style="margin-top:6px">0 m</div>
+    </div>
+    <button id="restart">Restart</button>
+  </div>
+  <div id="hint">← → or drag to steer • Collect fruit • Avoid rocks</div>
+  <div id="overlay">
+    <h1>Sunny Dash</h1>
+    <p>Race the canyon. Collect SunnyBite fruits, dodge the rocks. Speed keeps rising!</p>
+    <button id="start">Play</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/sunny-dash.js"></script>
+</body>
+</html>
